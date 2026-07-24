@@ -1,0 +1,457 @@
+/* ===== MindMap Viewer — styles ===== */
+
+:root {
+  --bg: #0f1117;
+  --panel: #171a23;
+  --panel-2: #1e222e;
+  --border: #2a2f3d;
+  --text: #e6e8ee;
+  --muted: #9aa1b1;
+  --accent: #6ea8fe;
+  --accent-2: #8b7cf6;
+
+  /* node colors by depth */
+  --d0: #6ea8fe;
+  --d1: #5fd0c8;
+  --d2: #8b7cf6;
+  --d3: #f6a96e;
+  --d4: #e07b9a;
+
+  /* padding of the scrolling viewer (kept in a var so the sticky
+     header can bleed to its edges, and the @media query can override) */
+  --viewer-pad: 32px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: .2px;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.brand:hover { color: var(--accent); }
+.brand .logo { color: var(--accent); font-size: 20px; }
+
+#search {
+  flex: 1;
+  min-width: 220px;
+  max-width: 520px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+#search:focus { border-color: var(--accent); }
+
+.count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* Both views occupy the same slot; [hidden] must win over the
+   layout display declared below (ID + attribute beats plain ID). */
+#dashboard[hidden], #viewer[hidden] { display: none; }
+
+/* ---------- Dashboard ---------- */
+#dashboard {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px 60px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.stat-tile {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 22px;
+  min-width: 130px;
+}
+.stat-tile .value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-tile .label {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.topic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.topic-pill:hover { border-color: var(--accent); }
+.topic-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.topic-pill .n { color: var(--muted); }
+
+.topic-section { margin-bottom: 36px; scroll-margin-top: 16px; }
+.topic-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.topic-header .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.topic-header h2 { font-size: 16px; margin: 0; font-weight: 650; }
+.topic-header .n { color: var(--muted); font-size: 12.5px; }
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--card-accent, var(--border));
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  transition: border-color .15s, transform .05s, background .15s;
+}
+.card:hover { border-color: var(--accent); background: #1c2130; }
+.card:active { transform: scale(.99); }
+
+.card .title { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.card .desc { color: var(--muted); font-size: 12.5px; margin-top: 6px; line-height: 1.4; }
+
+.tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 11px;
+  color: var(--muted);
+  background: #232838;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.empty { color: var(--muted); font-size: 13px; padding: 24px 8px; text-align: center; }
+
+/* ---------- Viewer ---------- */
+#viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.viewer-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+#backBtn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+#backBtn:hover { border-color: var(--accent); }
+.crumb { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumb b { color: var(--text); font-weight: 600; }
+
+.viewer-canvas {
+  flex: 1;
+  overflow: auto;
+  padding: var(--viewer-pad);
+  position: relative;
+  cursor: grab;
+}
+.viewer-canvas.panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- Mind map canvas ---------- */
+/* the stage provides the (zoom-scaled) scroll area; the canvas is scaled inside it */
+.map-stage { position: relative; }
+
+.map-canvas {
+  position: relative;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+.map-canvas.ready { opacity: 1; transition: opacity .15s ease; }
+
+/* zoom controls — pinned to the screen's bottom-right so they never
+   shift when zooming changes the viewer's scroll position */
+.zoom-controls {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  z-index: 10;
+}
+.zoom-controls button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoom-controls button:hover { background: #262c3b; }
+.zoom-label {
+  min-width: 46px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  user-select: none;
+}
+
+/* SVG layer that holds the curved branch links, behind the nodes */
+.links {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* a node "pill" */
+.mnode {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1.5px solid var(--border);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  z-index: 1;
+}
+.mnode.has-children { cursor: pointer; }
+.mnode.has-children:hover { filter: brightness(1.14); }
+
+.mnode.root {
+  font-size: 17px;
+  font-weight: 650;
+  padding: 12px 22px;
+  background: #20283a;
+  border-color: var(--accent);
+  z-index: 2;
+}
+
+.mnode .toggle {
+  color: var(--muted);
+  font-size: 10px;
+  user-select: none;
+}
+
+/* ---------- Command palette ---------- */
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 9, 13, .55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 100;
+}
+.palette-overlay[hidden] { display: none; }
+
+.palette {
+  width: 100%;
+  max-width: 560px;
+  max-height: 60vh;
+  margin: 0 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#paletteInput {
+  flex-shrink: 0;
+  padding: 16px 18px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  font-family: inherit;
+}
+
+.palette-results {
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.palette-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+.palette-item .title {
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.palette-item .title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.palette-item .desc {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 3px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-item.active { background: var(--panel-2); }
+.palette-item.active .title { color: var(--accent); }
+
+.palette-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.palette-hint {
+  flex-shrink: 0;
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.palette-hint kbd {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-family: inherit;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  :root { --viewer-pad: 18px; }
+  header { padding: 14px 16px; }
+  #dashboard { padding: 20px 16px 40px; }
+  .stat-tile { padding: 12px 16px; min-width: 100px; }
+  .map-grid { grid-template-columns: 1fr; }
+}

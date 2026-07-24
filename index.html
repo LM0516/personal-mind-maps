@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMap Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- KaTeX for LaTeX math rendering (needs internet; see README to vendor it offline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header>
+    <button id="homeBtn" class="brand" title="Back to dashboard">
+      <span class="logo">◍</span> MindMap Viewer
+    </button>
+    <input id="search" type="search" placeholder="Search mind maps by title, topic, description or tag… (press /)" autofocus />
+    <span class="count" id="count"></span>
+  </header>
+
+  <main>
+    <!-- ---------- Dashboard: every mind map, grouped by topic ---------- -->
+    <section id="dashboard">
+      <div class="stats" id="stats"></div>
+      <nav class="topic-nav" id="topicNav"></nav>
+      <div id="topics"></div>
+    </section>
+
+    <!-- ---------- Viewer: a single mind map, pan/zoomable ---------- -->
+    <section id="viewer" hidden>
+      <div class="viewer-topbar">
+        <button id="backBtn">← Dashboard</button>
+        <div class="crumb" id="crumb"></div>
+      </div>
+      <div id="viewerCanvas" class="viewer-canvas"></div>
+    </section>
+  </main>
+
+  <!-- ---------- Command palette: Ctrl+K to jump to a mind map ---------- -->
+  <div id="paletteOverlay" class="palette-overlay" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Jump to mind map">
+      <input id="paletteInput" type="text" placeholder="Jump to a mind map…" autocomplete="off" spellcheck="false" />
+      <div id="paletteResults" class="palette-results"></div>
+      <div class="palette-hint">
+        <span><kbd>↑↓</kbd> / <kbd>Ctrl</kbd>+<kbd>P</kbd>/<kbd>N</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- The manifest lists which files in maps/ to load -->
+  <script src="maps/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
