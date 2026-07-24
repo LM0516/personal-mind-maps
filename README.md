@@ -13,6 +13,15 @@ A simple local, static website to browse and search AI-made mind maps.
   # then visit http://localhost:8000
   ```
 
+## Live site
+
+Every push to `main` triggers `.github/workflows/static.yml`, which copies
+`index.html`, `app.js`, `style.css`, and `maps/` into a GitHub Pages
+deployment (README, `.github`, `.claude`, etc. are left out). It can also be
+run manually from the Actions tab. The site is served from GitHub Pages —
+enable it under **Settings → Pages → Source: GitHub Actions** if it isn't
+already.
+
 ## Using the dashboard
 
 The home screen lists every mind map, grouped by `subject` into topic
