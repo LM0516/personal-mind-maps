@@ -129,5 +129,8 @@ window.MINDMAP_FILES = [
   "doppia-fenditura-singole-particelle.js",
   "relazione-de-broglie-davisson-germer.js",
   "polarizzazione-sovrapposizione-stati.js",
-  "equazione-schrodinger-criteri-guida.js"
+  "equazione-schrodinger-criteri-guida.js",
+  "conservazione-probabilita.js",
+  "discussione-qualitativa-schrodinger.js",
+  "nascita-operatori-mq.js"
 ];
