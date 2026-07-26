@@ -132,5 +132,6 @@ window.MINDMAP_FILES = [
   "equazione-schrodinger-criteri-guida.js",
   "conservazione-probabilita.js",
   "discussione-qualitativa-schrodinger.js",
-  "nascita-operatori-mq.js"
+  "nascita-operatori-mq.js",
+  "potenziali-indipendenti-dal-tempo-stati-stazionari.js"
 ];
