@@ -135,5 +135,9 @@ window.MINDMAP_FILES = [
   "nascita-operatori-mq.js",
   "potenziali-indipendenti-dal-tempo-stati-stazionari.js",
   "proprieta-soluzioni-schrodinger-1d.js",
-  "ordini-derivazione-schrodinger.js"
+  "ordini-derivazione-schrodinger.js",
+  "particelle-libere-flusso-barriere.js",
+  "buca-con-profondita-finita.js",
+  "interpretazione-born-condizioni-psi.js",
+  "ricavare-equazione-continuita-espressione-j.js"
 ];
