@@ -133,5 +133,7 @@ window.MINDMAP_FILES = [
   "conservazione-probabilita.js",
   "discussione-qualitativa-schrodinger.js",
   "nascita-operatori-mq.js",
-  "potenziali-indipendenti-dal-tempo-stati-stazionari.js"
+  "potenziali-indipendenti-dal-tempo-stati-stazionari.js",
+  "proprieta-soluzioni-schrodinger-1d.js",
+  "ordini-derivazione-schrodinger.js"
 ];
