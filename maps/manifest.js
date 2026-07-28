@@ -139,5 +139,7 @@ window.MINDMAP_FILES = [
   "particelle-libere-flusso-barriere.js",
   "buca-con-profondita-finita.js",
   "interpretazione-born-condizioni-psi.js",
-  "ricavare-equazione-continuita-espressione-j.js"
+  "ricavare-equazione-continuita-espressione-j.js",
+  "trasformata-fourier-posizioni-momenti.js",
+  "commutatore-x-p.js"
 ];
