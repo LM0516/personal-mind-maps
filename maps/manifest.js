@@ -143,5 +143,9 @@ window.MINDMAP_FILES = [
   "interpretazione-born-condizioni-psi.js",
   "ricavare-equazione-continuita-espressione-j.js",
   "trasformata-fourier-posizioni-momenti.js",
-  "commutatore-x-p.js"
+  "commutatore-x-p.js",
+  "operatori-generici-autovalori-coefficienti.js",
+  "rappresentazioni-matriciali-operatori-hermitiani.js",
+  "operatori-hermitiani-proprieta.js",
+  "rappresentazioni-coordinate-momenti.js"
 ];
