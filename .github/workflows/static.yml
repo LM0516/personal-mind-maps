@@ -34,7 +34,7 @@ jobs:
       - name: Prepare site directory
         run: |
           mkdir -p _site
-          cp index.html app.js style.css _site/
+          cp index.html app.js graph.js style.css _site/
           cp -r maps _site/
       - name: Setup Pages
         uses: actions/configure-pages@v5

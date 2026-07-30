@@ -12,16 +12,21 @@
 </head>
 <body>
   <header>
-    <button id="homeBtn" class="brand" title="Back to dashboard">
+    <button id="homeBtn" class="brand" title="Home">
       <span class="logo">◍</span> MindMap Viewer
     </button>
     <input id="search" type="search" placeholder="Search mind maps by title, topic, description or tag… (press /)" autofocus />
     <span class="count" id="count"></span>
+    <!-- which button is .active is set by routing in app.js -->
+    <div class="view-switch" id="viewSwitch">
+      <button type="button" id="viewGraphBtn">Graph</button>
+      <button type="button" id="viewListBtn">List</button>
+    </div>
   </header>
 
   <main>
     <!-- ---------- Dashboard: every mind map, grouped by topic ---------- -->
-    <section id="dashboard">
+    <section id="dashboard" hidden>
       <div class="stats" id="stats"></div>
       <nav class="topic-nav" id="topicNav"></nav>
       <div id="topics"></div>
@@ -35,6 +40,9 @@
       </div>
       <div id="viewerCanvas" class="viewer-canvas"></div>
     </section>
+
+    <!-- ---------- Graph: every map linked by topic and shared tags ---------- -->
+    <section id="graph" hidden></section>
   </main>
 
   <!-- ---------- Command palette: Ctrl+K to jump to a mind map ---------- -->
@@ -52,6 +60,7 @@
 
   <!-- The manifest lists which files in maps/ to load -->
   <script src="maps/manifest.js"></script>
+  <script src="graph.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

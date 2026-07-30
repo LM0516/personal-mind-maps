@@ -1,11 +1,13 @@
 /* ==============================================================
    MindMap Viewer — application logic
    ------------------------------------------------------------
-   Two views share one page:
+   Three views share one page:
+     - #graph      the force-directed map of every mind map (default)
      - #dashboard  a topic-grouped overview of every mind map
      - #viewer     the zoomable canvas for a single mind map
-   Navigation is driven by location.hash (#map/<id>), so maps are
-   deep-linkable and the browser back/forward buttons work.
+   Navigation is driven by location.hash — "list" for the dashboard,
+   "map/<id>" for the viewer, anything else (including no hash) for the
+   graph — so every view is deep-linkable and back/forward work.
    ============================================================== */
 (function () {
   "use strict";
@@ -99,8 +101,20 @@
     const paletteOverlay = document.getElementById("paletteOverlay");
     const paletteInput = document.getElementById("paletteInput");
     const paletteResultsEl = document.getElementById("paletteResults");
+    const graphEl = document.getElementById("graph");
+    const viewGraphBtn = document.getElementById("viewGraphBtn");
+    const viewListBtn = document.getElementById("viewListBtn");
 
     let activeId = null;
+    let view = null;                            // "graph" | "list" | "map"
+
+    window.MindMapGraph.init({
+      maps: maps,
+      sortTopics: sortTopics,
+      matches: matches,
+      topicColor: (t) => topicColor.get(t) || UNCATEGORIZED_COLOR,
+      openMap: (id) => navigateToMap(id),
+    });
 
     // ============================================================
     // Search
@@ -111,6 +125,14 @@
         .join(" ")
         .toLowerCase();
       return hay.includes(q.toLowerCase());
+    }
+
+    // The header count, shared by every view. `n` is the number of matches
+    // when the caller already knows it, saving a second pass over `maps`.
+    function renderCount(q, n) {
+      if (!q) { countEl.textContent = maps.length + " mind maps"; return; }
+      if (n == null) n = maps.filter((m) => matches(m, q)).length;
+      countEl.textContent = n + " / " + maps.length;
     }
 
     // ============================================================
@@ -144,7 +166,7 @@
       const q = searchEl.value.trim();
       const visible = maps.filter((m) => matches(m, q));
 
-      countEl.textContent = q ? visible.length + " / " + maps.length : maps.length + " mind maps";
+      renderCount(q, visible.length);
 
       // ---- stat tiles ----
       const visibleTopics = new Set(visible.map((m) => m._topic));
@@ -562,18 +584,40 @@
     // ============================================================
     // View switching + hash-based routing (deep-linkable, back/forward)
     // ============================================================
+    // Reveals one section, hides the others and syncs the header switch.
+    // The single place that knows which view is on screen; "map" keeps the
+    // switch as-is, since a map is opened *from* either of the other views.
+    const SECTIONS = { graph: graphEl, list: dashboardEl, map: viewerEl };
+    function showView(name) {
+      view = name;
+      Object.keys(SECTIONS).forEach((k) => { SECTIONS[k].hidden = k !== name; });
+      if (name === "graph") window.MindMapGraph.resume();
+      else window.MindMapGraph.pause();
+      if (name !== "map") {
+        viewGraphBtn.classList.toggle("active", name === "graph");
+        viewListBtn.classList.toggle("active", name === "list");
+      }
+    }
+
     function showDashboardView() {
       activeId = null;
-      dashboardEl.hidden = false;
-      viewerEl.hidden = true;
+      showView("list");
       document.title = "MindMap Viewer";
       renderDashboard();
     }
 
+    function showGraphView() {
+      activeId = null;
+      showView("graph");
+      document.title = "Graph — MindMap Viewer";
+      const q = searchEl.value.trim();
+      window.MindMapGraph.setQuery(q);
+      renderCount(q);
+    }
+
     function showMapView(m) {
       activeId = m.id;
-      dashboardEl.hidden = true;
-      viewerEl.hidden = false;
+      showView("map");
       crumbEl.innerHTML = "";
       const topicSpan = document.createElement("span");
       topicSpan.textContent = m._topic;
@@ -585,35 +629,47 @@
       renderMap(m, false);
     }
 
-    function navigateToMap(id) {
-      const target = "#map/" + encodeURIComponent(id);
-      if (location.hash === target) onHashChange();
-      else location.hash = target;
+    // Setting an unchanged hash fires no "hashchange", so re-route by hand.
+    // Compared raw (still percent-encoded) so ids needing escapes still match.
+    function goTo(hash) {
+      if (location.hash.replace(/^#\/?/, "") === hash) onHashChange();
+      else location.hash = hash;
     }
-    homeBtn.addEventListener("click", () => {
-      if (!location.hash || location.hash === "#") onHashChange();
-      else location.hash = "";
-    });
-    backBtn.addEventListener("click", () => homeBtn.click());
+    function navigateToMap(id) {
+      goTo("map/" + encodeURIComponent(id));
+    }
 
+    // Graph is the default landing view: any hash other than "list" or
+    // "map/<id>" (including no hash at all) shows it.
     function onHashChange() {
       const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+      if (h === "list") { showDashboardView(); return; }
       const m = h.startsWith("map/") ? byId.get(h.slice(4)) : null;
       if (m) showMapView(m);
-      else showDashboardView();
+      else showGraphView();
     }
     window.addEventListener("hashchange", onHashChange);
+
+    homeBtn.addEventListener("click", () => goTo(""));
+    backBtn.addEventListener("click", () => goTo("list"));
+    viewGraphBtn.addEventListener("click", () => goTo("graph"));
+    viewListBtn.addEventListener("click", () => goTo("list"));
 
     // ============================================================
     // Search + keyboard shortcuts
     // ============================================================
     searchEl.addEventListener("input", () => {
-      // Typing always searches the dashboard, even if a map is open.
+      const q = searchEl.value.trim();
+      // The graph filters in place, so typing keeps it open.
+      if (view === "graph") {
+        renderCount(q, window.MindMapGraph.setQuery(q));
+        return;
+      }
+      // Otherwise typing always searches the dashboard, even if a map is open.
       if (activeId !== null) {
         activeId = null;
-        dashboardEl.hidden = false;
-        viewerEl.hidden = true;
-        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        showView("list");
+        history.replaceState(null, "", "#list");
       }
       renderDashboard();
     });
@@ -621,7 +677,8 @@
     document.addEventListener("keydown", (e) => {
       if (!paletteOverlay.hidden) return; // palette owns the keyboard while open
       if (e.key === "Escape") {
-        if (activeId !== null) { homeBtn.click(); return; }
+        if (view === "graph" && window.MindMapGraph.clearSelection()) return;
+        if (activeId !== null) { backBtn.click(); return; }
         if (searchEl.value) { searchEl.value = ""; renderDashboard(); }
         searchEl.blur();
         return;

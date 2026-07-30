@@ -2,6 +2,10 @@
 
 A simple local, static website to browse and search AI-made mind maps.
 
+This is a vibe-coded personal project: I use it to review and prepare for my
+physics exams, turning notes into mind maps I can browse, search, and
+cross-link by topic and tag.
+
 ## How to open
 
 - **Easiest:** double-click `index.html` (works in Firefox and Safari).
@@ -16,23 +20,44 @@ A simple local, static website to browse and search AI-made mind maps.
 ## Live site
 
 Every push to `main` triggers `.github/workflows/static.yml`, which copies
-`index.html`, `app.js`, `style.css`, and `maps/` into a GitHub Pages
-deployment (README, `.github`, `.claude`, etc. are left out). It can also be
-run manually from the Actions tab. The site is served from GitHub Pages —
-enable it under **Settings → Pages → Source: GitHub Actions** if it isn't
-already.
+`index.html`, `app.js`, `graph.js`, `style.css`, and `maps/` into a GitHub
+Pages deployment (README, `.github`, `.claude`, etc. are left out). It can
+also be run manually from the Actions tab. The site is served from GitHub
+Pages — enable it under **Settings → Pages → Source: GitHub Actions** if it
+isn't already.
 
-## Using the dashboard
+## Using the app
 
-The home screen lists every mind map, grouped by `subject` into topic
+There are two ways to browse the collection, switched with the **Graph /
+List** buttons in the header (or the `#graph` / `#list` hash routes — both
+are deep-linkable and work with the browser's back/forward buttons). Graph is
+the default view on load.
+
+### Graph view
+
+Every mind map is a node, linked to its topic hub and to the tags it shares
+with other maps. It's force-directed and pan/zoom/draggable:
+
+- Drag nodes to rearrange them, scroll to zoom, drag empty space to pan.
+- Hover or click a node to isolate its neighbourhood; click it again for a
+  detail card (description, clickable tags, every linked node, and an
+  **Open mind map →** button into the viewer).
+- The **Filters** panel toggles topic/tag nodes and note↔note links, and
+  tunes the minimum tag-usage count needed for a tag to get its own node.
+  **Forces & display** adjusts repulsion, link distance, node size, and
+  whether labels always show. Settings persist in `localStorage`.
+
+### List view
+
+The classic dashboard: every mind map grouped by `subject` into topic
 sections, with a topic quick-nav bar and overall stats at the top.
 
 - **Search** (top bar, or press `/` to focus it) matches on title, subject,
-  description, and tags.
+  description, and tags in both views.
 - **Command palette:** press `Ctrl/⌘+K` to open a fuzzy jump-to-map dialog —
   navigate with `↑↓` (or `Ctrl+P`/`Ctrl+N`), open with `Enter`, close with `Esc`.
-- Click any map card to open it in the viewer; **← Dashboard** or the logo/
-  brand button returns you to the list.
+- Click any map card to open it in the viewer; **← Dashboard** returns to the
+  list, while the logo/brand button returns to the default (graph) view.
 
 ## How to add a mind map
 
@@ -77,8 +102,9 @@ three KaTeX `<link>`/`<script>` tags in `index.html` at the local copies.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Page shell: header/search, dashboard, viewer, command palette. |
-| `app.js` | All app logic — registry, search, dashboard rendering, viewer, palette. |
+| `index.html` | Page shell: header/search, dashboard, viewer, graph, command palette. |
+| `app.js` | All app logic — registry, search, dashboard rendering, viewer, palette, routing. |
+| `graph.js` | The graph view — force-directed layout, filters, detail card. |
 | `style.css` | All styling. |
 | `maps/manifest.js` | Lists which map files to load. |
 | `maps/_template.js` | Mock template — copy this to make new maps. |
