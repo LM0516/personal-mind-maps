@@ -147,5 +147,7 @@ window.MINDMAP_FILES = [
   "operatori-generici-autovalori-coefficienti.js",
   "rappresentazioni-matriciali-operatori-hermitiani.js",
   "operatori-hermitiani-proprieta.js",
-  "rappresentazioni-coordinate-momenti.js"
+  "rappresentazioni-coordinate-momenti.js",
+  "discussione-qualitativa-1d-punti-inversione.js",
+  "spettro-discreto-continuo-non-degenerazione.js"
 ];
