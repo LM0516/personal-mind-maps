@@ -149,5 +149,7 @@ window.MINDMAP_FILES = [
   "operatori-hermitiani-proprieta.js",
   "rappresentazioni-coordinate-momenti.js",
   "discussione-qualitativa-1d-punti-inversione.js",
-  "spettro-discreto-continuo-non-degenerazione.js"
+  "spettro-discreto-continuo-non-degenerazione.js",
+  "oscillatore-armonico-soluzione-equazione-differenziale.js",
+  "oscillatore-armonico-metodo-algebrico.js"
 ];
