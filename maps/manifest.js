@@ -151,5 +151,8 @@ window.MINDMAP_FILES = [
   "discussione-qualitativa-1d-punti-inversione.js",
   "spettro-discreto-continuo-non-degenerazione.js",
   "oscillatore-armonico-soluzione-equazione-differenziale.js",
-  "oscillatore-armonico-metodo-algebrico.js"
+  "oscillatore-armonico-metodo-algebrico.js",
+  "oscillatore-armonico-valori-medi-indeterminazione.js",
+  "oscillatore-armonico-3d-degenerazioni.js",
+  "particella-libera-pacchetto-onda.js"
 ];
