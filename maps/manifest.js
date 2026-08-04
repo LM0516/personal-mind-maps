@@ -154,5 +154,7 @@ window.MINDMAP_FILES = [
   "oscillatore-armonico-metodo-algebrico.js",
   "oscillatore-armonico-valori-medi-indeterminazione.js",
   "oscillatore-armonico-3d-degenerazioni.js",
-  "particella-libera-pacchetto-onda.js"
+  "particella-libera-pacchetto-onda.js",
+  "evoluzione-valor-medio-ehrenfest.js",
+  "relazione-indeterminazione-generale-heisenberg.js"
 ];
