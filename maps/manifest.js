@@ -165,5 +165,8 @@ window.MINDMAP_FILES = [
   "cavita-isoterma.js",
   "legge-di-kirchhoff-emissivita-assorbivita.js",
   "isotropia-radiazione-cavita.js",
-  "legge-stefan-boltzmann-enunciato.js"
+  "legge-stefan-boltzmann-enunciato.js",
+  "coefficienti-trasmissione-riflessione-flusso-probabilita.js",
+  "effetto-tunnel-dipendenza-esponenziale-spessore.js",
+  "buca-finita-quantizzazione-grafica.js"
 ];
