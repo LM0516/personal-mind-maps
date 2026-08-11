@@ -157,5 +157,13 @@ window.MINDMAP_FILES = [
   "particella-libera-pacchetto-onda.js",
   "evoluzione-valor-medio-ehrenfest.js",
   "relazione-indeterminazione-generale-heisenberg.js",
-  "operatori-unitari-generatori-traslazioni.js"
+  "operatori-unitari-generatori-traslazioni.js",
+  "effetto-zeeman-anomalo-cenni.js",
+  "modello-lorentz-effetto-zeeman.js",
+  "esperimento-millikan-gocce-olio.js",
+  "raggi-canale-spettrometria-di-massa.js",
+  "cavita-isoterma.js",
+  "legge-di-kirchhoff-emissivita-assorbivita.js",
+  "isotropia-radiazione-cavita.js",
+  "legge-stefan-boltzmann-enunciato.js"
 ];
