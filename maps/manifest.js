@@ -5,6 +5,7 @@
      2. Add its filename to the array below.
    ============================================================ */
 window.MINDMAP_FILES = [
+  "catastrofe-ultravioletta.js",
   "riflessione-rifrazione.js",
   "potenziale-vettore.js",
   "potenziali-ritardati.js",
@@ -168,5 +169,8 @@ window.MINDMAP_FILES = [
   "legge-stefan-boltzmann-enunciato.js",
   "coefficienti-trasmissione-riflessione-flusso-probabilita.js",
   "effetto-tunnel-dipendenza-esponenziale-spessore.js",
-  "buca-finita-quantizzazione-grafica.js"
+  "buca-finita-quantizzazione-grafica.js",
+  "stefan-boltzmann-dimostrazione-termodinamica.js",
+  "legge-spostamento-wien.js",
+  "modello-rayleigh-jeans-derivazione-classica.js"
 ];
