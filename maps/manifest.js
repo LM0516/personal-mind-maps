@@ -172,5 +172,10 @@ window.MINDMAP_FILES = [
   "buca-finita-quantizzazione-grafica.js",
   "stefan-boltzmann-dimostrazione-termodinamica.js",
   "legge-spostamento-wien.js",
-  "modello-rayleigh-jeans-derivazione-classica.js"
+  "modello-rayleigh-jeans-derivazione-classica.js",
+  "modello-planck-quantizzazione-energia-oscillatori.js",
+  "formula-di-planck-derivazione-limiti.js",
+  "effetto-fotoelettrico-cenni-storici.js",
+  "effetto-fotoelettrico-andamenti-sperimentali.js",
+  "effetto-fotoelettrico-incompatibilita-previsioni-classiche.js"
 ];
