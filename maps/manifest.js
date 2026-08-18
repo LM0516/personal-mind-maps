@@ -177,5 +177,8 @@ window.MINDMAP_FILES = [
   "formula-di-planck-derivazione-limiti.js",
   "effetto-fotoelettrico-cenni-storici.js",
   "effetto-fotoelettrico-andamenti-sperimentali.js",
-  "effetto-fotoelettrico-incompatibilita-previsioni-classiche.js"
+  "effetto-fotoelettrico-incompatibilita-previsioni-classiche.js",
+  "spiegazione-einstein-effetto-fotoelettrico.js",
+  "funzione-lavoro-potenziale-arresto.js",
+  "fotomoltiplicatore-funzionamento.js"
 ];
