@@ -181,4 +181,13 @@ window.MINDMAP_FILES = [
   "spiegazione-einstein-effetto-fotoelettrico.js",
   "funzione-lavoro-potenziale-arresto.js",
   "fotomoltiplicatore-funzionamento.js"
+  "diagonalizzare-operatore-autovalori-misura.js",
+  "operatori-creazione-distruzione.js",
+  "descrizioni-schrodinger-heisenberg-dirac.js",
+  "autovalori-autovettori-momento-angolare.js",
+  "effetto-fotoelettrico-spiegazione-einstein.js",
+  "legge-dulong-petit.js",
+  "modello-einstein-oscillatori-indipendenti.js",
+  "modello-einstein-limiti-classico-quantistico.js",
+  "modello-debye-modi-normali-cutoff.js",
 ];
