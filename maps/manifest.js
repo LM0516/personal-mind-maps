@@ -180,7 +180,7 @@ window.MINDMAP_FILES = [
   "effetto-fotoelettrico-incompatibilita-previsioni-classiche.js",
   "spiegazione-einstein-effetto-fotoelettrico.js",
   "funzione-lavoro-potenziale-arresto.js",
-  "fotomoltiplicatore-funzionamento.js"
+  "fotomoltiplicatore-funzionamento.js",
   "diagonalizzare-operatore-autovalori-misura.js",
   "operatori-creazione-distruzione.js",
   "descrizioni-schrodinger-heisenberg-dirac.js",
@@ -190,4 +190,7 @@ window.MINDMAP_FILES = [
   "modello-einstein-oscillatori-indipendenti.js",
   "modello-einstein-limiti-classico-quantistico.js",
   "modello-debye-modi-normali-cutoff.js",
+  "temperatura-di-debye.js",
+  "modello-debye-calore-specifico-t3.js",
+  "modello-debye-limiti-classico-quantistico.js",
 ];
