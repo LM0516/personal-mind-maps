@@ -5,6 +5,11 @@
      2. Add its filename to the array below.
    ============================================================ */
 window.MINDMAP_FILES = [
+  "effetto-di-rinculo-emissione-assorbimento.js",
+  "modello-di-bohr-postulati.js",
+  "modello-di-bohr-raggi-orbite.js",
+  "modello-di-bohr-livelli-energetici.js",
+  "modello-rutherford-instabilita.js",
   "catastrofe-ultravioletta.js",
   "riflessione-rifrazione.js",
   "potenziale-vettore.js",
@@ -193,4 +198,11 @@ window.MINDMAP_FILES = [
   "temperatura-di-debye.js",
   "modello-debye-calore-specifico-t3.js",
   "modello-debye-limiti-classico-quantistico.js",
+  "relazione-dispersione-solido.js",
+  "modello-thomson-ipotesi-limiti.js",
+  "esperimento-rutherford-scattering-alpha.js",
+  "sezione-urto-differenziale-rutherford.js",
+  "spettri-atomici-e-serie-spettrali.js",
+  "esperimento-franck-hertz-apparato-risultati.js",
+  "principio-corrispondenza-bohr.js",
 ];
