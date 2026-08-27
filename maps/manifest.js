@@ -10,6 +10,7 @@ window.MINDMAP_FILES = [
   "modello-di-bohr-raggi-orbite.js",
   "modello-di-bohr-livelli-energetici.js",
   "modello-rutherford-instabilita.js",
+  "regole-quantizzazione-wilson-sommerfeld.js",
   "catastrofe-ultravioletta.js",
   "riflessione-rifrazione.js",
   "potenziale-vettore.js",
@@ -198,6 +199,7 @@ window.MINDMAP_FILES = [
   "temperatura-di-debye.js",
   "modello-debye-calore-specifico-t3.js",
   "modello-debye-limiti-classico-quantistico.js",
+<<<<<<< HEAD
   "relazione-dispersione-solido.js",
   "modello-thomson-ipotesi-limiti.js",
   "esperimento-rutherford-scattering-alpha.js",
@@ -205,4 +207,10 @@ window.MINDMAP_FILES = [
   "spettri-atomici-e-serie-spettrali.js",
   "esperimento-franck-hertz-apparato-risultati.js",
   "principio-corrispondenza-bohr.js",
+=======
+  "applicazione-ws-oscillatore-armonico.js",
+  "applicazione-ws-particella-nella-scatola.js",
+  "applicazione-ws-atomo-idrogeno-orbite-ellittiche.js",
+  "numeri-quantici-principale-azimutale-radiale.js",
+>>>>>>> 9039e9d (added some MMs)
 ];
