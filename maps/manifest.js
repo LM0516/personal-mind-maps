@@ -211,4 +211,12 @@ window.MINDMAP_FILES = [
   "applicazione-ws-atomo-idrogeno-orbite-ellittiche.js",
   "numeri-quantici-principale-azimutale-radiale.js",
   "spettro-raggi-x-componente-continua.js",
+  "correzioni-relativistiche-sommerfeld-struttura-fine.js",
+  "regole-di-selezione.js",
+  "quantizzazione-spaziale-numero-quantico-magnetico.js",
+  "frequenza-precessione-larmor.js",
+  "esperimento-stern-gerlach-apparato-risultati.js",
+  "spin-elettrone-momento-angolare-semi-intero.js",
+  "fattore-giromagnetico-di-spin.js",
+  "effetto-spin-orbita-energia-interazione.js",
 ];
